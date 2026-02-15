@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기록원 전용 / 로컬룰 안내</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; }
+
+    body{
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+    }
+
+    .card{
+      width: min(720px, 100%);
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 26px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 55px rgba(0,0,0,.25);
+      text-align: center;
+    }
+
+    h1{
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .sub{
+      margin-top: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,.85);
+      line-height: 1.5;
+    }
+
+    .btns{
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px){
+      .btns{ grid-template-columns: 1fr 1fr; }
+    }
+
+    button{
+      border: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 16px 14px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      background: rgba(255,255,255,.14);
+      transition: .15s ease;
+      white-space: nowrap;
+    }
+    button:hover{ background: rgba(255,255,255,.22); transform: translateY(-1px); }
+    button:active{ transform: translateY(0px); }
+
+    .hint{
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      line-height: 1.5;
+    }
+
+    .mini{
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mini button{
+      padding: 10px 12px;
+      font-size: 13px;
+      border-radius: 14px;
+      font-weight: 900;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>기록원 전용 / 로컬룰 안내</h1>
+    <div class="sub">
+      필요한 메뉴를 선택하세요.
+    </div>
+
+    <div class="btns">
+      <button id="btnRecord">기록원 전용</button>
+      <button id="btnRule">로컬룰 안내</button>
+    </div>
+
+    <div class="hint">
+      * 버튼을 누르면 새 탭에서 열립니다.
+    </div>
+
+    <div class="mini">
+      <button id="copyRecord">기록원 링크 복사</button>
+      <button id="copyRule">로컬룰 링크 복사</button>
+    </div>
+  </div>
+
+  <script>
+    // ✅ 고정 링크 (기존 사이트)
+    const RECORD_URL = "https://jeonhyunmin08.github.io/yagoos--/";
+
+    // ✅ 여기에 너의 “로컬룰 사이트” 주소를 넣어줘!
+    // 예: "https://jeonhyunmin08.github.io/baseball-rules/"
+    const RULE_URL = "https://jeonhyunmin08.github.io/mineball/";
+
+    // 새 탭 열기
+    document.getElementById("btnRecord").addEventListener("click", () => {
+      window.open(RECORD_URL, "_blank");
+    });
+
+    document.getElementById("btnRule").addEventListener("click", () => {
+      if (RULE_URL.includes("여기에_")) {
+        alert("RULE_URL에 새 사이트 주소를 먼저 넣어줘!");
+        return;
+      }
+      window.open(RULE_URL, "_blank");
+    });
+
+    // 링크 복사
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("복사 완료!");
+      }catch(e){
+        alert("복사가 안 돼요. (아이폰/브라우저 설정 때문일 수 있어요)");
+      }
+    }
+
+    document.getElementById("copyRecord").addEventListener("click", () => copyText(RECORD_URL));
+    document.getElementById("copyRule").addEventListener("click", () => {
+      if (RULE_URL.includes("여기에_")) {
+        alert("RULE_URL에 새 사이트 주소를 먼저 넣어줘!");
+        return;
+      }
+      copyText(RULE_URL);
+    });
+  </script>
+</body>
+</html>
